@@ -1,0 +1,19 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: query-service
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+    streams:
+      application-id: ${KAFKA_STREAMS_APP_ID:ecommerce-analytics}
+      properties:
+        processing.guarantee: exactly_once_v2
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.springframework.kafka.support.serializer.JsonSerde
+        allow.auto.create.topics: 'true'
+app:
+  kafka:
+    topics:
+      product-events: ${PRODUCT_EVENTS_TOPIC:product-events}
+      order-events: ${ORDER_EVENTS_TOPIC:order-events}
